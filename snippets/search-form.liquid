@@ -1,0 +1,55 @@
+<form action="{{ routes.search_url }}" method="get" role="search" class="search-form" autocomplete="off">
+  <label for="SearchInput-{{ section.id }}" class="visually-hidden">Search</label>
+  <input
+    id="SearchInput-{{ section.id }}"
+    type="search"
+    name="q"
+    value="{{ search.terms | escape }}"
+    placeholder="{{ 'search.placeholder' | t: 'Search products' }}"
+    class="search-form__input"
+    autocomplete="off"
+  >
+  <button type="submit" class="search-form__button">
+    <span class="visually-hidden">{{ 'search.submit' | t: 'Search' }}</span>
+    Search
+  </button>
+  <div class="search-form__results" hidden></div>
+</form>
+
+<style>
+  .search-form__results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    z-index: 10;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 1rem;
+  }
+  .search-form__results ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .search-form__results li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .search-form__results img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .search-form__results strong {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+</style>
