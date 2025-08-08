@@ -4,8 +4,73 @@
 
   https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
 {% endcomment %}
+<script src="{{ 'collections-filter.js' | asset_url }}" async></script>
 
 <h1>{{ collection.title }}</h1>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  {% render 'facets', results: collection, section_id: section.id %}
+
+  <select id="sort-by" style="max-width: 300px">
+    {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+
+    {% for option in collection.sort_options %}
+      <option
+        value="{{ option.value }}"
+        {% if option.value == sort_by %}
+          selected="selected"
+        {% endif %}
+      >
+        {{ option.name }}
+      </option>
+    {% endfor %}
+  </select>
+</div>
+
+{%- if collection.filters_active -%}
+  <div class="active-filters">
+    <h4>Active Filters:</h4>
+    <ul class="filter-tags">
+      {%- for filter in collection.filters -%}
+        {%- case filter.type -%}
+          {%- when 'list' -%}
+            {%- for value in filter.values -%}
+              {%- if value.active -%}
+                <li class="filter-tag">
+                  {{ filter.label }}: {{ value.label }}
+                  <a href="{{ value.url_to_remove }}" class="remove-tag">×</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+
+          {%- when 'price_range' -%}
+            {%- if filter.min_value.value or filter.max_value.value -%}
+              <li class="filter-tag">
+                {{ filter.label }}:
+                {%- if filter.min_value.value -%}₹{{ filter.min_value.value }}{%- endif -%}
+                {%- if filter.min_value.value and filter.max_value.value -%}-{%- endif -%}
+                {%- if filter.max_value.value -%}₹{{ filter.max_value.value }}{%- endif -%}
+                <a href="{{ filter.url_to_remove }}" class="remove-tag">×</a>
+              </li>
+            {%- endif -%}
+
+          {%- when 'boolean' -%}
+            {%- if filter.true_value.active -%}
+              <li class="filter-tag">
+                {{ filter.label }}
+                <a href="{{ filter.true_value.url_to_remove }}" class="remove-tag">×</a>
+              </li>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+
+      <!-- Clear All Link -->
+      <li class="filter-tag clear-all">
+        <a href="{{ collection.url }}">Clear All</a>
+      </li>
+    </ul>
+  </div>
+{%- endif -%}
 
 <div class="collection-products">
   {% paginate collection.products by 20 %}
@@ -36,6 +101,46 @@
   .collection-products {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  }
+  .active-filters {
+    margin-bottom: 20px;
+  }
+
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .filter-tag {
+    background-color: #f3f3f3;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+  }
+
+  .filter-tag .remove-tag {
+    margin-left: 8px;
+    color: #888;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .filter-tag .remove-tag:hover {
+    color: #000;
+  }
+
+  .clear-all a {
+    background-color: #ddd;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
   }
 {% endstylesheet %}
 

@@ -1,0 +1,218 @@
+<!-- Filter Button -->
+<button id="open-filters" class="filter-toggle-button">☰ Filter</button>
+
+<!-- Drawer Background Overlay -->
+<div id="filter-drawer-overlay" class="filter-overlay"></div>
+
+<!-- Drawer Panel -->
+<div id="filter-drawer" class="filter-drawer">
+  <div class="filter-drawer-header">
+    <h2>Filters</h2>
+    <button id="close-filters" class="filter-close-button">×</button>
+  </div>
+
+  <!-- Your Filters Go Here -->
+  {%- if collection.filters.size > 0 -%}
+    <form method="GET" id="collection-filters-form" class="collection-filters">
+      {%- for filter in collection.filters -%}
+        <div class="filter-block">
+          <h3 class="filter-title">{{ filter.label }}</h3>
+
+          {%- case filter.type -%}
+            {%- when 'list' -%}
+              <ul class="filter-list">
+                {%- for value in filter.values -%}
+                  <li class="filter-item">
+                    <label class="filter-label">
+                      <input
+                        type="checkbox"
+                        name="{{ filter.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}
+                          checked
+                        {% endif %}
+                        {% if value.count == 0 and value.active != true %}
+                          disabled
+                        {% endif %}
+                      >
+                      <span>{{ value.label }} ({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'price_range' -%}
+              <div class="price-range">
+                <label class="price-input">
+                  Min:
+                  <input
+                    type="number"
+                    name="{{ filter.min_value.param_name }}"
+                    value="{{ filter.min_value.value }}"
+                    min="{{ filter.min_value.min }}"
+                    max="{{ filter.min_value.max }}"
+                  >
+                </label>
+                <label class="price-input">
+                  Max:
+                  <input
+                    type="number"
+                    name="{{ filter.max_value.param_name }}"
+                    value="{{ filter.max_value.value }}"
+                    min="{{ filter.max_value.min }}"
+                    max="{{ filter.max_value.max }}"
+                  >
+                </label>
+              </div>
+
+            {%- when 'boolean' -%}
+              <label class="filter-label">
+                <input
+                  type="checkbox"
+                  name="{{ filter.param_name }}"
+                  value="true"
+                  {% if filter.true_value.active %}
+                    checked
+                  {% endif %}
+                >
+                <span>{{ filter.label }}</span>
+              </label>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+
+      <div class="filter-footer">
+        <button type="submit" class="filter-apply">Apply Filters</button>
+        {%- if collection.filters_active -%}
+          <a href="{{ collection.url }}" class="filter-clear">Clear All</a>
+        {%- endif -%}
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  /* Drawer container */
+  .filter-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+  }
+
+  .filter-drawer.open {
+    right: 0;
+  }
+
+  /* Overlay */
+  .filter-overlay {
+    display: none;
+    position: fixed;
+    z-index: 9998;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Show overlay when drawer is open */
+  .filter-overlay.show {
+    display: block;
+  }
+
+  /* Header */
+  .filter-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .filter-close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  /* Toggle button */
+  .filter-toggle-button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* Reuse existing filter styles below */
+  .filter-block {
+    margin-bottom: 16px;
+  }
+  .filter-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .filter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .filter-item {
+    margin-bottom: 6px;
+  }
+  .price-range {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .price-input {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .price-input input {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100px;
+  }
+  .filter-footer {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+  }
+  .filter-apply {
+    background-color: #222;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .filter-clear {
+    color: #666;
+    font-size: 14px;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 0;
+  }
+{% endstylesheet %}

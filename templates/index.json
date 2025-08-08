@@ -9,12 +9,55 @@
  */
 {
   "sections": {
+    "image_with_text_overlay_wMEmgJ": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "slide_AB3C7c": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_w9x1qkw9x1qkw9x1-ezgif.com-png-to-webp-converter.webp",
+            "heading": "Your Heading Here",
+            "subheading": "Tell your story with a compelling subheading.",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections"
+          }
+        },
+        "slide_bzjrTG": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_c7tuauc7tuauc7tu-ezgif.com-png-to-webp-converter.webp",
+            "heading": "Your Heading Here",
+            "subheading": "Tell your story with a compelling subheading.",
+            "button_label": "Shop Now",
+            "button_link": ""
+          }
+        },
+        "slide_9kwejw": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Flux_Dev_A_fashion_sale_advertisement_banner_featuring_four_di_0-ezgif.com-png-to-webp-converter.webp",
+            "heading": "Your Heading Here",
+            "subheading": "Tell your story with a compelling subheading.",
+            "button_label": "Shop Now",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_AB3C7c",
+        "slide_bzjrTG",
+        "slide_9kwejw"
+      ],
+      "name": "Image with Text Overlay",
+      "settings": {}
+    },
     "main": {
       "type": "hello-world",
       "settings": {}
     }
   },
   "order": [
+    "image_with_text_overlay_wMEmgJ",
     "main"
   ]
 }
